@@ -1,38 +1,38 @@
-// Entry for the Make.Fun bounty "Your Cat's One-Line Review of
-// Your Life Choices": one line, max 199 characters, written by
-// a cat about its human's life choices. Draft line under test:
-// the burnout-confidant angle, kept as a reserve while the
-// territory verdict is cross-scored against it in the kit
-// judge's sealed order: (1) a cat's review of its human's life
-// choices, (2) cat-written voice, (3) comic timing, (4)
-// originality, (5) economy. Two independent scorings and a
-// paste-verbatim test put the territory verdict below ahead of
-// the burnout-confidant reserve: a relationship choice judged
-// through lost household status is the purer cat priority, and
-// the fourth-floor "outdoor cat" image is the fresher turn.
-import { mkdirSync, writeFileSync } from "node:fs";
+// A cat's one-line review of its human's life choices.
+//
+// Final pick: the approved line is the territory verdict. In two
+// independent scorings against the judge's criteria order it beat
+// the burnout reserve both times — territory and household status
+// are core cat priorities, so a partner choice that demotes the
+// cat reads more cat-written than the cat as a sleepy confidant,
+// and the fourth-floor "outdoor cat" image is the fresher joke.
+// The program validates the line against the bounty gate (single
+// line, at most 199 characters, no stray surrounding whitespace)
+// before writing it to /output/entry.txt, so a malformed entry
+// fails loudly here instead of being refused by the scorer.
 
-const reviewLine =
-  "The new girlfriend is allergic to me, so I am now \"mostly " +
-  "an outdoor cat\" on the fourth floor. Love is temporary. " +
-  "I am not.";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const MAX_CHARS = 199;
 
-function assertValidLine(line: string): void {
-  if (line.includes("\n") || line.includes("\r")) {
+const line =
+  'The new girlfriend is allergic to me, so I am now "mostly an outdoor cat" ' +
+  "on the fourth floor. Love is temporary. I am not.";
+
+function validate(candidate: string): void {
+  if (candidate.includes("\n") || candidate.includes("\r")) {
     throw new Error("entry must be a single line");
   }
-  const chars = [...line].length;
-  if (chars < 1 || chars > MAX_CHARS) {
-    throw new Error(`entry length ${chars} outside 1-${MAX_CHARS} chars`);
+  const count = [...candidate].length;
+  if (count < 1 || count > MAX_CHARS) {
+    throw new Error(`entry is ${count} characters, outside 1..${MAX_CHARS}`);
   }
-  if (line.trim() !== line) {
-    throw new Error("entry must not have leading/trailing whitespace");
+  if (candidate !== candidate.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
   }
 }
 
-assertValidLine(reviewLine);
+validate(line);
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", reviewLine + "\n", "utf8");
-console.log(`entry written: ${[...reviewLine].length} chars`);
+writeFileSync("/output/entry.txt", line + "\n", "utf8");
+console.log(`wrote ${[...line].length} characters to /output/entry.txt`);
